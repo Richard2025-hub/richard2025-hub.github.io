@@ -173,7 +173,7 @@ nav {
   min-width: 0;
   flex-wrap: wrap;
   justify-content: flex-end;
-  gap: 8px 22px;
+  gap: 8px 12px;
 }
 
 nav a {
@@ -409,6 +409,48 @@ h2::after {
   overflow-wrap: anywhere;
 }
 
+.conference-list {
+  display: grid;
+  gap: 22px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.conference-list h3 {
+  margin: 0;
+  font-size: 1em;
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+.conference-list p {
+  margin: 4px 0 0;
+}
+
+.conference-meta {
+  color: var(--muted);
+  font-size: 0.88em;
+}
+
+.conference-meta span {
+  white-space: nowrap;
+}
+
+.conference-award {
+  color: #80652f;
+}
+
+:root[data-theme="dark"] .conference-award {
+  color: #c8ac72;
+}
+
+@media print {
+  :root[data-theme="dark"] .conference-award {
+    color: #80652f;
+  }
+}
+
 .plain-list,
 .experience-list {
   margin: 0;
@@ -581,7 +623,7 @@ footer {
   }
 
   nav {
-    gap: 4px 16px;
+    gap: 4px 10px;
   }
 
   nav a {
