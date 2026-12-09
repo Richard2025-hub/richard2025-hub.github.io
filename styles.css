@@ -574,41 +574,96 @@ footer {
   letter-spacing: 0.025em;
 }
 
+@font-face {
+  font-family: "Homepage Noto Sans SC";
+  src: url("./fonts/noto-sans-sc-homepage.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Homepage Noto Serif SC";
+  src: url("./fonts/noto-serif-sc-homepage.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 600 700;
+  font-display: swap;
+}
+
 :root[lang="zh-CN"] {
-  --chinese-body: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
-  --chinese-heading: "Noto Serif SC", "Songti SC", "SimSun", serif;
+  --chinese-body: "Homepage Noto Sans SC", "Noto Sans SC", "Source Han Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --chinese-heading: "Homepage Noto Serif SC", "Noto Serif SC", "Source Han Serif SC", "Songti SC", "SimSun", serif;
 }
 
 :root[lang="zh-CN"] body {
   font-family: var(--chinese-body);
-  line-height: 1.75;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.8;
+  letter-spacing: 0.02em;
 }
 
-:root[lang="zh-CN"] :is(.site-name, nav a, h1, h2, .profile-links) {
-  font-family: var(--chinese-heading);
+:root[lang="zh-CN"] :is(nav a, .language-switch, .profile-links, .paper-subheading, .experience-date, .honour-grantor, footer) {
+  font-family: var(--chinese-body);
   letter-spacing: normal;
+}
+
+:root[lang="zh-CN"] :is(nav a, .language-switch button[aria-pressed="true"]) {
+  font-weight: 500;
+}
+
+:root[lang="zh-CN"] .language-switch button[lang="zh-CN"] {
+  font-family: inherit;
+}
+
+:root[lang="zh-CN"] :is(.site-name, h1, h2) {
+  font-family: var(--chinese-heading);
+  line-height: 1.4;
+  letter-spacing: normal;
+}
+
+:root[lang="zh-CN"] .site-name,
+:root[lang="zh-CN"] .intro h1 {
+  font-weight: 700;
+}
+
+:root[lang="zh-CN"] .intro h1 {
+  font-size: clamp(32px, 3vw, 36px);
+}
+
+:root[lang="zh-CN"] :is(.site-name, .intro h1) .chinese-name {
+  margin-left: 0;
+  font-family: inherit;
+  font-weight: inherit;
+  letter-spacing: normal;
+}
+
+:root[lang="zh-CN"] h2 {
+  font-size: clamp(25px, 2.5vw, 28px);
+  font-weight: 600;
+}
+
+:root[lang="zh-CN"] .paper-subheading {
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.4;
 }
 
 :root[lang="zh-CN"] .intro-copy :is([data-i18n="wang"], [data-i18n="ng"], [data-i18n="wu"]) {
   white-space: nowrap;
 }
 
-:root[lang="zh-CN"] .chinese-name {
-  margin-left: 0;
-  letter-spacing: normal;
-}
-
-:root[lang="zh-CN"] :is(.paper-subheading, .experience-date, .honour-grantor, footer) {
-  font-family: var(--chinese-body);
-  letter-spacing: normal;
+:root[lang="zh-CN"] .experience-date {
+  font-weight: 400;
 }
 
 :root[lang="zh-CN"] :is(.honours-list, .experience-list p) {
-  line-height: 1.75;
+  line-height: 1.8;
 }
 
-:root[lang="zh-CN"] :is(.experience-title, [data-i18n="degree"]) {
-  font-weight: 600;
+:root[lang="zh-CN"] :is(.experience-title, .honours-list li > [data-i18n], [data-i18n="degree"]) {
+  font-weight: 500;
+  line-height: 1.4;
 }
 
 :root[lang="zh-CN"] .experience-list em {
@@ -617,15 +672,16 @@ footer {
 
 :root[lang="zh-CN"] .citation {
   font-family: var(--serif);
+  letter-spacing: normal;
 }
 
-.publication-title-cn:not([hidden]) {
+:root[lang="zh-CN"] .publication-title-cn:not([hidden]) {
   display: block;
   margin-bottom: 5px;
   color: var(--text);
   font-family: var(--chinese-body);
-  font-weight: 600;
-  line-height: 1.7;
+  font-weight: 500;
+  line-height: 1.4;
 }
 
 @media (max-width: 860px) {
