@@ -25,7 +25,7 @@
       selectedPapers: "代表性论文",
       education: "教育背景",
       experience: "科研经历",
-      honours: "荣誉与奖励",
+      honours: "荣誉与奖项",
       email: "电子邮箱",
       scholar: "谷歌学术",
       portrait: "束云翔个人照片",
