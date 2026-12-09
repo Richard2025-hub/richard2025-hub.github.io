@@ -211,6 +211,58 @@ nav a:focus-visible::after {
   transform-origin: left;
 }
 
+.header-controls {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 12px;
+}
+
+.language-switch {
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+  color: var(--muted);
+  font-family: var(--serif);
+  font-size: 15px;
+  line-height: 1.3;
+}
+
+.language-switch[hidden],
+[data-i18n-only][hidden] {
+  display: none;
+}
+
+.language-switch button {
+  min-width: 26px;
+  min-height: 36px;
+  padding: 0 4px;
+  border: 0;
+  color: var(--nav-text);
+  background: transparent;
+  font: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.language-switch button[lang="zh-CN"] {
+  font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+.language-switch button[aria-pressed="true"] {
+  color: var(--accent-dark);
+  font-weight: 600;
+}
+
+.language-switch button:hover {
+  color: var(--accent-dark);
+}
+
+.language-switch button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
 .theme-toggle {
   position: relative;
   display: inline-flex;
@@ -452,7 +504,6 @@ h2::after {
   font-size: 13px;
   font-weight: 600;
   line-height: 1.45;
-  white-space: nowrap;
 }
 
 .experience-content {
@@ -523,28 +574,77 @@ footer {
   letter-spacing: 0.025em;
 }
 
+:root[lang="zh-CN"] {
+  --chinese-body: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --chinese-heading: "Noto Serif SC", "Songti SC", "SimSun", serif;
+}
+
+:root[lang="zh-CN"] body {
+  font-family: var(--chinese-body);
+  line-height: 1.75;
+}
+
+:root[lang="zh-CN"] :is(.site-name, nav a, h1, h2, .profile-links) {
+  font-family: var(--chinese-heading);
+  letter-spacing: normal;
+}
+
+:root[lang="zh-CN"] .intro-copy :is([data-i18n="wang"], [data-i18n="ng"], [data-i18n="wu"]) {
+  white-space: nowrap;
+}
+
+:root[lang="zh-CN"] .chinese-name {
+  margin-left: 0;
+  letter-spacing: normal;
+}
+
+:root[lang="zh-CN"] :is(.paper-subheading, .experience-date, .honour-grantor, footer) {
+  font-family: var(--chinese-body);
+  letter-spacing: normal;
+}
+
+:root[lang="zh-CN"] :is(.honours-list, .experience-list p) {
+  line-height: 1.75;
+}
+
+:root[lang="zh-CN"] :is(.experience-title, [data-i18n="degree"]) {
+  font-weight: 600;
+}
+
+:root[lang="zh-CN"] .experience-list em {
+  font-style: normal;
+}
+
+:root[lang="zh-CN"] .citation {
+  font-family: var(--serif);
+}
+
+.publication-title-cn:not([hidden]) {
+  display: block;
+  margin-bottom: 5px;
+  color: var(--text);
+  font-family: var(--chinese-body);
+  font-weight: 600;
+  line-height: 1.7;
+}
+
 @media (max-width: 860px) {
   .header-inner {
-    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
     min-height: auto;
-    padding: 17px 0 15px;
-    align-items: flex-start;
-    flex-direction: column;
-    gap: 9px;
+    padding: 13px 0 15px;
+    gap: 5px 8px;
   }
 
-  .site-name {
-    max-width: calc(100% - 94px);
-  }
-
-  .theme-toggle {
-    position: absolute;
-    top: 13px;
-    right: 0;
+  .header-controls {
+    grid-column: 2;
+    grid-row: 1;
+    gap: 8px;
   }
 
   nav {
-    flex: auto;
+    grid-column: 1 / -1;
     justify-content: flex-start;
     gap: 5px 18px;
   }
@@ -578,6 +678,19 @@ footer {
   .site-header {
     position: relative;
     backdrop-filter: none;
+  }
+
+  .header-inner,
+  .header-controls {
+    column-gap: 5px;
+  }
+
+  .language-switch {
+    font-size: 14px;
+  }
+
+  .language-switch button {
+    padding-inline: 3px;
   }
 
   nav {
@@ -683,7 +796,7 @@ footer {
     color-scheme: light;
   }
 
-  .theme-toggle { display: none; }
+  .header-controls { display: none; }
 
   body {
     background: #fff;
