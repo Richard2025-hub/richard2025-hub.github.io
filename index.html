@@ -3,12 +3,12 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="Academic homepage of Yunxiang SHU (束云翔), a PolyU Aviation Engineering student researching operations research, transportation, and stochastic optimisation." />
-    <meta name="author" content="Yunxiang SHU (束云翔)" />
+    <meta name="description" data-i18n="description:content" content="Academic homepage of Yunxiang SHU (束云翔), a PolyU Aviation Engineering student researching operations research, transportation, and stochastic optimisation." />
+    <meta name="author" data-i18n="author:content" content="Yunxiang SHU (束云翔)" />
     <meta name="robots" content="index, follow" />
     <link rel="canonical" href="https://richard2025-hub.github.io/" />
     <link rel="sitemap" type="application/xml" href="./sitemap.xml" />
-    <title>Yunxiang SHU（束云翔） | Academic Homepage</title>
+    <title data-i18n="siteTitle">Yunxiang SHU（束云翔） | Academic Homepage</title>
     <script>
       (() => {
         const root = document.documentElement;
@@ -26,7 +26,7 @@
           const toggle = document.getElementById("theme-toggle");
           if (!toggle) return;
           toggle.setAttribute("aria-checked", String(theme === "dark"));
-          toggle.title = theme === "dark" ? "Switch to day mode" : "Switch to night mode";
+          toggle.title = theme === "dark" ? toggle.dataset.titleDay : toggle.dataset.titleNight;
         };
 
         applyTheme(preference || (systemTheme.matches ? "dark" : "light"));
@@ -35,6 +35,7 @@
           const toggle = document.getElementById("theme-toggle");
           applyTheme(root.dataset.theme);
           toggle.hidden = false;
+          document.addEventListener("homepage:languagechange", () => applyTheme(root.dataset.theme));
           toggle.addEventListener("click", () => {
             preference = root.dataset.theme === "dark" ? "light" : "dark";
             applyTheme(preference);
@@ -193,7 +194,8 @@
         });
       })();
     </script>
-    <link rel="stylesheet" href="./styles.css?v=20261123-awards" />
+    <link rel="stylesheet" href="./styles.css?v=20261209-i18n" />
+    <script src="./i18n.js" defer></script>
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -220,64 +222,74 @@
     </div>
     <header class="site-header">
       <div class="container header-inner">
-        <a class="site-name" href="#home">Yunxiang SHU <span class="chinese-name" lang="zh-CN">（束云翔）</span></a>
-        <nav aria-label="Primary navigation">
-          <a href="#home">Home</a>
-          <a href="#research-papers">Research Papers</a>
-          <a href="#education">Education</a>
-          <a href="#research-experience">Research Experience</a>
-          <a href="#honours">Honours &amp; Awards</a>
+        <a class="site-name" href="#home"><span data-i18n="name">Yunxiang SHU </span><span class="chinese-name" lang="zh-CN" data-i18n="nameSuffix nameSuffixLang:lang">（束云翔）</span></a>
+        <nav aria-label="Primary navigation" data-i18n="primaryNav:aria-label">
+          <a href="#home" data-i18n="home">Home</a>
+          <a href="#research-papers" data-i18n="papers">Research Papers</a>
+          <a href="#education" data-i18n="education">Education</a>
+          <a href="#research-experience" data-i18n="experience">Research Experience</a>
+          <a href="#honours" data-i18n="honours">Honours &amp; Awards</a>
         </nav>
-        <button id="theme-toggle" class="theme-toggle" type="button" role="switch" aria-checked="false" aria-label="Night mode" title="Switch to night mode" hidden>
-          <svg class="theme-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" focusable="false">
-            <circle cx="12" cy="12" r="3.5" /><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5" />
-          </svg>
-          <svg class="theme-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true" focusable="false">
-            <path d="M20.5 14A8.7 8.7 0 0 1 10 3.5 8.8 8.8 0 1 0 20.5 14Z" />
-          </svg>
-        </button>
+        <div class="header-controls">
+          <button id="theme-toggle" class="theme-toggle" type="button" role="switch" aria-checked="false" aria-label="Night mode"
+            title="Switch to night mode" data-title-night="Switch to night mode" data-title-day="Switch to day mode"
+            data-i18n="nightMode:aria-label switchToNight:data-title-night switchToDay:data-title-day" hidden>
+            <svg class="theme-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" focusable="false">
+              <circle cx="12" cy="12" r="3.5" /><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5" />
+            </svg>
+            <svg class="theme-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true" focusable="false">
+              <path d="M20.5 14A8.7 8.7 0 0 1 10 3.5 8.8 8.8 0 1 0 20.5 14Z" />
+            </svg>
+          </button>
+          <div class="language-switch" role="group" aria-label="Language" data-i18n="languageSelector:aria-label" hidden>
+            <button type="button" lang="en" data-language="en" aria-label="English" aria-pressed="true">EN</button>
+            <span aria-hidden="true">/</span>
+            <button type="button" lang="zh-CN" data-language="zh-CN" aria-label="简体中文" aria-pressed="false">中文</button>
+          </div>
+        </div>
       </div>
     </header>
 
     <main id="home" class="container">
       <section class="intro">
-        <h1>Yunxiang SHU <span class="chinese-name" lang="zh-CN">（束云翔）</span></h1>
+        <h1><span data-i18n="name">Yunxiang SHU </span><span class="chinese-name" lang="zh-CN" data-i18n="nameSuffix nameSuffixLang:lang">（束云翔）</span></h1>
         <figure class="profile-photo-wrap">
-          <img class="profile-photo" src="./profile.jpg" alt="Portrait of Yunxiang Shu" width="1181" height="1654" />
+          <img class="profile-photo" src="./profile.jpg" alt="Portrait of Yunxiang Shu" data-i18n="portrait:alt" width="1181" height="1654" />
         </figure>
         <div class="intro-copy">
-          <p>
+          <p data-i18n="intro:parts">
             Welcome to my website! I am a final-year BEng (Hons) student in Aviation Engineering at
-            <a href="https://www.polyu.edu.hk/aae/" target="_blank" rel="noreferrer">The Hong Kong Polytechnic University</a>.
+            <a href="https://www.polyu.edu.hk/aae/" target="_blank" rel="noreferrer" data-i18n="polyu">The Hong Kong Polytechnic University</a>.
             I am currently a part-time student assistant in
-            <a href="https://sites.google.com/site/wangshuaian/" target="_blank" rel="noreferrer">Prof. Shuaian Wang</a>'s research group.
+            <a href="https://sites.google.com/site/wangshuaian/" target="_blank" rel="noreferrer" data-i18n="wang">Prof. Shuaian Wang</a>'s research group.
             Previously, I worked with
-            <a href="https://www.polyu.edu.hk/aae/people/academic-staff/dr-ng-kam-hung/" target="_blank" rel="noreferrer">Prof. Kam Hung Ng</a>'s
+            <a href="https://www.polyu.edu.hk/aae/people/academic-staff/dr-ng-kam-hung/" target="_blank" rel="noreferrer" data-i18n="ng">Prof. Kam Hung Ng</a>'s
             Air Traffic Management Research Group and was a visiting research student at the UNSW School of Aviation under the supervision of
-            <a href="https://www.unsw.edu.au/staff/cheng-lung-wu" target="_blank" rel="noreferrer">Dr. Cheng-Lung Wu</a>.
+            <a href="https://www.unsw.edu.au/staff/cheng-lung-wu" target="_blank" rel="noreferrer" data-i18n="wu">Dr. Cheng-Lung Wu</a>.
           </p>
-          <p>
+          <p data-i18n="researchInterests">
             My research interests lie at the intersection of operations research and transportation, with applications in maritime transportation, aviation operations, low-altitude mobility, and logistics. I am particularly interested in data-driven optimisation under uncertainty, stochastic programming, and large-scale exact algorithms.
           </p>
           <p class="profile-links">
-            <a href="mailto:yunxiang.shu@connect.polyu.hk">Email</a>
+            <a href="mailto:yunxiang.shu@connect.polyu.hk" data-i18n="email">Email</a>
             <span aria-hidden="true">|</span>
-            <a href="https://scholar.google.com/citations?hl=zh-CN&amp;user=5nC8PkUAAAAJ" target="_blank" rel="noreferrer">Google Scholar</a>
+            <a href="https://scholar.google.com/citations?hl=zh-CN&amp;user=5nC8PkUAAAAJ" target="_blank" rel="noreferrer" data-i18n="scholar">Google Scholar</a>
           </p>
         </div>
       </section>
 
       <section id="research-papers">
-        <h2>Research Papers</h2>
+        <h2 data-i18n="papers">Research Papers</h2>
 
         <div class="paper-group">
-          <h3 class="paper-subheading">Selected Publications</h3>
+          <h3 class="paper-subheading" data-i18n="selectedPapers">Selected Publications</h3>
           <div class="publication-list">
             <article class="publication">
               <figure class="publication-figure">
-                <img src="./uam-shuttle-map.webp" alt="Map illustrating the urban air mobility shuttle service network in the Greater Bay Area" width="1200" height="785" loading="lazy" />
+                <img src="./uam-shuttle-map.webp" alt="Map illustrating the urban air mobility shuttle service network in the Greater Bay Area" data-i18n="uamMap:alt" width="1200" height="785" loading="lazy" />
               </figure>
-              <p class="citation">
+              <p class="citation" lang="en">
+                <span class="publication-title-cn" lang="zh-CN" data-i18n="uamTitle" data-i18n-only="zh-CN" hidden></span>
                 <strong>Yunxiang Shu</strong>, Kam K.H. Ng, Cheng-Lung Wu, &amp; Hong K. Lo. (2026).
                 Urban Air Mobility Shuttle Service Optimisation in Multi-Airport Systems.
                 <em>Transportation Research Part E: Logistics and Transportation Review, 217</em>, Article 105308.
@@ -286,9 +298,10 @@
             </article>
             <article class="publication">
               <figure class="publication-figure">
-                <img src="./last-mile-network-map.webp" alt="Map illustrating the locker–drone logistics network in Kowloon" width="520" height="362" loading="lazy" />
+                <img src="./last-mile-network-map.webp" alt="Map illustrating the locker and drone logistics network in Kowloon" data-i18n="lockerDroneMap:alt" width="520" height="362" loading="lazy" />
               </figure>
-              <p class="citation">
+              <p class="citation" lang="en">
+                <span class="publication-title-cn" lang="zh-CN" data-i18n="lockerDroneTitle" data-i18n-only="zh-CN" hidden></span>
                 <strong>Yunxiang Shu</strong>, Kam K.H. Ng, Wei Liu, Zhongyi Jin, &amp; Chenliang Zhang. (2026).
                 Optimising last-mile delivery network through locker–drone logistics system design under uncertain demand.
                 <em>Journal of Air Transport Management, 134</em>, Article 102984.
@@ -300,108 +313,109 @@
       </section>
 
       <section id="education">
-        <h2>Education</h2>
+        <h2 data-i18n="education">Education</h2>
         <ul class="plain-list">
           <li>
-            BEng (Hons) in Aviation Engineering, The Hong Kong Polytechnic University, 2023–present<br />
-            Department of Aeronautical and Aviation Engineering · GPA: 3.96/4.3
+            <span data-i18n="degree">BEng (Hons) in Aviation Engineering, The Hong Kong Polytechnic University</span><span data-i18n-only="en">, </span><br data-i18n-only="zh-CN" hidden />
+            <span data-i18n="degreeDates">2023 to present</span><br />
+            <span data-i18n="departmentGpa">Department of Aeronautical and Aviation Engineering · GPA: </span>3.96/4.3
           </li>
         </ul>
       </section>
 
       <section id="research-experience">
-        <h2>Research Experience</h2>
+        <h2 data-i18n="experience">Research Experience</h2>
         <ul class="experience-list">
           <li>
-            <span class="experience-date">Jun 2026–present</span>
+            <span class="experience-date" data-i18n="fleetDates">Jun 2026 to present</span>
             <div class="experience-content">
-              <span class="experience-title">Part-time Student Assistant, Prof. Shuaian Wang's research group, PolyU</span>
-              <p><em>Learning Representative Demand for Stochastic Fleet Deployment.</em></p>
+              <span class="experience-title" data-i18n="fleetRole">Part-time Student Assistant, Prof. Shuaian Wang's research group, PolyU</span>
+              <p><em data-i18n="fleetResearch">Learning Representative Demand for Stochastic Fleet Deployment.</em></p>
             </div>
           </li>
           <li>
-            <span class="experience-date">Aug 2024–Aug 2026</span>
+            <span class="experience-date" data-i18n="urisDates">Aug 2024 to Aug 2026</span>
             <div class="experience-content">
-              <span class="experience-title">Undergraduate Research and Innovation Scheme (URIS) Research Student, PolyU</span>
+              <span class="experience-title" data-i18n="urisRole">Undergraduate Research and Innovation Scheme (URIS) Research Student, PolyU</span>
               <p>
-                Research project: <em>Optimising Last-Mile Delivery Network: Locker–Drone Logistics System Planning under Uncertain Environments</em>
-                (P0053529). Supervisor: Prof. Kam Hung Ng.
+                <span data-i18n="projectLabel">Research project: </span><em data-i18n="urisProject">Optimising Last-Mile Delivery Network: Locker–Drone Logistics System Planning under Uncertain Environments</em><span data-i18n="projectIdOpen"> (</span>P0053529<span data-i18n="projectIdClose">).</span><br data-i18n-only="zh-CN" hidden />
+                <span data-i18n="urisSupervisor">Supervisor: Prof. Kam Hung Ng.</span>
               </p>
-              <p>Final report rating: <strong>Outstanding</strong>.</p>
+              <p><span data-i18n="ratingLabel">Final report rating: </span><strong><span data-i18n="ratingPrefix"></span><span lang="en">Outstanding</span><span data-i18n="ratingSuffix"></span></strong><span data-i18n="ratingEnd">.</span></p>
             </div>
           </li>
           <li>
-            <span class="experience-date">Jul–Sep 2025</span>
+            <span class="experience-date" data-i18n="unswDates">Jul to Sep 2025</span>
             <div class="experience-content">
-              <span class="experience-title">The Study Abroad Research Practicum, UNSW School of Aviation</span>
-              <p>
+              <span class="experience-title" data-i18n="unswRole">The Study Abroad Research Practicum, UNSW School of Aviation</span>
+              <p data-i18n="unswResearch">
                 Research on urban air mobility shuttle services in multi-airport systems under the guidance of
                 Dr. Cheng-Lung Wu.
               </p>
             </div>
           </li>
           <li>
-            <span class="experience-date">Jun–Aug 2025</span>
+            <span class="experience-date" data-i18n="stemDates">Jun to Aug 2025</span>
             <div class="experience-content">
-              <span class="experience-title">STEM Summer Intern, The Hong Kong Polytechnic University</span>
-              <p>Research on optimisation and algorithm development for urban air mobility systems.</p>
+              <span class="experience-title" data-i18n="stemRole">STEM Summer Intern, The Hong Kong Polytechnic University</span>
+              <p data-i18n="stemResearch">Research on optimisation and algorithm development for urban air mobility systems.</p>
             </div>
           </li>
           <li>
-            <span class="experience-date">Feb–Nov 2024</span>
+            <span class="experience-date" data-i18n="atmDates">Feb to Nov 2024</span>
             <div class="experience-content">
-              <span class="experience-title">Part-time Student Assistant, Air Traffic Management Research Group, PolyU</span>
-              <p>Research on stochastic locker–drone logistics planning under uncertain demand.</p>
+              <span class="experience-title" data-i18n="atmRole">Part-time Student Assistant, Air Traffic Management Research Group, PolyU</span>
+              <p data-i18n="atmResearch">Research on stochastic locker and drone logistics planning under uncertain demand.</p>
             </div>
           </li>
         </ul>
       </section>
 
       <section id="honours">
-        <h2>Honours &amp; Awards</h2>
+        <h2 data-i18n="honours">Honours &amp; Awards</h2>
         <ul class="plain-list compact honours-list">
           <li>
-            HKSAR Government Scholarship, 2025/26 and 2026/27
-            <span class="honour-grantor">Granted by the HKSAR Government</span>
+            <span data-i18n="governmentAward">HKSAR Government Scholarship, 2025/26 and 2026/27</span>
+            <span class="honour-grantor"><span data-i18n="grantorLabel">Granted by </span><span data-i18n="grantorGovernment">the HKSAR Government</span></span>
           </li>
           <li>
-            Outstanding Student Award, Department of Aeronautical and Aviation Engineering, 2026/27
-            <span class="honour-grantor">Granted by The Hong Kong Polytechnic University</span>
+            <span data-i18n="outstandingAward">Outstanding Student Award, Department of Aeronautical and Aviation Engineering, 2026/27</span>
+            <span class="honour-grantor"><span data-i18n="grantorLabel">Granted by </span><span data-i18n="polyu">The Hong Kong Polytechnic University</span></span>
           </li>
           <li>
-            Best URIS Research Project Award 2026, Merit Award
-            <span class="honour-grantor">Granted by The Hong Kong Polytechnic University</span>
+            <span data-i18n="urisAward">Best URIS Research Project Award 2026, Merit Award</span>
+            <span class="honour-grantor"><span data-i18n="grantorLabel">Granted by </span><span data-i18n="polyu">The Hong Kong Polytechnic University</span></span>
           </li>
           <li>
-            Professor Leung Tin-pui Memorial Scholarship, 2025/26
-            <span class="honour-grantor">Granted by The Hong Kong Polytechnic University</span>
+            <span data-i18n="leungAward">Professor Leung Tin-pui Memorial Scholarship, 2025/26</span>
+            <span class="honour-grantor"><span data-i18n="grantorLabel">Granted by </span><span data-i18n="polyu">The Hong Kong Polytechnic University</span></span>
           </li>
           <li>
-            SINOPEC “Cleaner Energy Better Life” Scholarship, 2024/25 and 2025/26
-            <span class="honour-grantor">Granted by SINOPEC and The Hong Kong Polytechnic University</span>
+            <span data-i18n="sinopecAward">SINOPEC “Cleaner Energy Better Life” Scholarship, 2024/25 and 2025/26</span>
+            <span class="honour-grantor"><span data-i18n="grantorLabel">Granted by </span><span data-i18n="grantorSinopec">SINOPEC and The Hong Kong Polytechnic University</span></span>
           </li>
           <li>
-            Undergraduate Research and Innovation Scheme Scholarship, 2024/25
-            <span class="honour-grantor">Granted by The Hong Kong Polytechnic University</span>
+            <span data-i18n="urisScholarship">Undergraduate Research and Innovation Scheme Scholarship, 2024/25</span>
+            <span class="honour-grantor"><span data-i18n="grantorLabel">Granted by </span><span data-i18n="polyu">The Hong Kong Polytechnic University</span></span>
           </li>
           <li>
-            Best Presentation Award, The PolyU Research Student Conference, 2025
-            <span class="honour-grantor">Granted by The Hong Kong Polytechnic University</span>
+            <span data-i18n="presentationAward">Best Presentation Award, The PolyU Research Student Conference, 2025</span>
+            <span class="honour-grantor"><span data-i18n="grantorLabel">Granted by </span><span data-i18n="polyu">The Hong Kong Polytechnic University</span></span>
           </li>
           <li>
-            Dean's Honours List, 2023/24, 2024/25, and 2025/26
-            <span class="honour-grantor">Granted by the Faculty of Engineering, The Hong Kong Polytechnic University</span>
+            <span data-i18n="deanAward">Dean's Honours List, 2023/24, 2024/25, and 2025/26</span>
+            <span class="honour-grantor"><span data-i18n="grantorLabel">Granted by </span><span data-i18n="grantorFaculty">the Faculty of Engineering, The Hong Kong Polytechnic University</span></span>
           </li>
           <li>
-            Institution of Engineering and Technology (IET) Prize, 2024
-            <span class="honour-grantor">Granted by The Institution of Engineering and Technology (IET) Hong Kong</span>
+            <span data-i18n="ietAward">Institution of Engineering and Technology (IET) Prize, 2024</span>
+            <span class="honour-grantor"><span data-i18n="grantorLabel">Granted by </span><span data-i18n="grantorIet">The Institution of Engineering and Technology (IET) Hong Kong</span></span>
           </li>
         </ul>
       </section>
     </main>
 
     <footer class="container">
-      <p>© 2026 Yunxiang SHU · Last updated: December 2026</p>
+      <p>© 2026 <span data-i18n="footerName">Yunxiang SHU</span> · <span data-i18n="updatedLabel">Last updated: </span><time datetime="2026-12">December 2026</time></p>
     </footer>
     <!-- Cloudflare Web Analytics -->
     <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "6a5a268538094d3aa0226c05f69434e0"}'></script>
